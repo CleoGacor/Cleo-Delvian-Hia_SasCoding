@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rise Of Dragon - RPG Turn Base</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="prolog-overlay" class="screen-overlay">
+        <div class="prolog-content">
+            <h1>🐉 Rise Of Dragon 🐉</h1>
+            <p>
+                Selama berabad-abad, dunia didera oleh kehancuran. Hanya para **Naga Elemental** yang memiliki kekuatan untuk mengembalikan keseimbangan. Sebagai Ksatria Naga yang baru, Anda harus memilih satu Naga Elemental muda dan melatihnya melalui berbagai tantangan. Takdir dunia ini bergantung pada evolusi Naga Anda. Mampukah Anda mencapai Tier tertinggi dan mengalahkan kegelapan yang mengancam?
+            </p>
+            <button onclick="closeProlog()">Lanjutkan</button>
+        </div>
+    </div>
+
+    <div id="home-screen" class="screen">
+        <h1>🐲 Rise Of Dragon 🐲</h1>
+        <div id="save-slots" class="save-container">
+            </div>
+        <button id="new-game-btn" onclick="startNewGame()">New Save</button>
+        <button id="start-game-btn" class="hidden" onclick="startGame()">Start</button>
+        <p id="load-msg" class="hidden loading-message">Memuat data...</p>
+    </div>
+
+    <div id="dragon-selection-screen" class="screen hidden">
+        <h2>Pilih Naga Anda</h2>
+        <p>Pilih salah satu dari 12 Naga Elemental di bawah ini:</p>
+        <div id="dragon-list">
+            </div>
+        <button id="confirm-dragon-btn" class="hidden" disabled>Pilih & Mulai</button>
+    </div>
+
+    <div id="main-game-screen" class="screen hidden">
+        <div class="header-stats">
+            <h2 class="dragon-title"><span id="player-dragon-name"></span> (<span id="player-dragon-element"></span>)</h2>
+            <div class="quick-stats">
+                <p>Level: <span id="player-dragon-level"></span> | Tier: <span id="player-dragon-tier"></span></p>
+                <div class="coin-display">💰 <span id="player-coins"></span></div>
+            </div>
+        </div>
+        
+        <div class="stats-and-image">
+            <img id="player-dragon-image" src="" alt="Gambar Naga Anda">
+            <div class="full-stats">
+                <div class="stat-bar health-bar">Health: <span id="player-dragon-health"></span></div>
+                <div class="exp-bar">EXP: <span id="player-dragon-exp"></span>%</div>
+                <p>⚡ Power: <span id="player-dragon-power"></span></p>
+                <p>✨ Magic: <span id="player-dragon-magic"></span></p>
+                <p>🛡️ Defense: <span id="player-dragon-defense"></span></p>
+            </div>
+        </div>
+
+        <div class="game-actions">
+            <button onclick="showFeedingMenu()">🍖 Beri Makan</button>
+            <button onclick="showSkillMenu()">🔥 Skills</button>
+            <button onclick="showShop()">🛒 Toko</button>
+            <button onclick="showExploration()">🗺️ Jelajahi</button>
+            <button onclick="showEvolveMenu()">🧬 Evolusi</button>
+            <button onclick="saveCurrentGame()">💾 Simpan Game</button>
+        </div>
+
+        <div id="feeding-menu" class="popup hidden"><h3>Beri Makan Naga</h3><div id="food-inventory"></div><button onclick="closeFeedingMenu()">Tutup</button></div>
+        <div id="shop-menu" class="popup hidden"><h3>Toko Item</h3><div id="shop-items"></div><button onclick="closeShop()">Tutup</button></div>
+        <div id="exploration-menu" class="popup hidden"><h3>Pilih Area Jelajah</h3><div id="stage-list"></div><button onclick="closeExploration()">Tutup</button></div>
+        <div id="evolve-menu" class="popup hidden"><h3>Evolusi Naga</h3><p id="evolve-status"></p><button id="evolve-btn" onclick="evolveDragon()">Evolusi Sekarang</button><button onclick="closeEvolveMenu()">Tutup</button></div>
+
+        <div id="battle-screen" class="screen-overlay hidden">
+            <div id="battle-background"></div>
+            <div class="battle-arena">
+                <div class="enemy-area">
+                    <img id="enemy-image" src="" alt="Musuh">
+                    <div class="enemy-stats-container">
+                        <p id="enemy-name"></p>
+                        <div class="stat-bar enemy-health-bar">HP: <span id="enemy-health"></span></div>
+                    </div>
+                </div>
+                <div class="player-battle-area">
+                    <img id="player-battle-image" src="" alt="Naga Anda">
+                </div>
+            </div>
+            
+            <div class="battle-interface">
+                <div id="battle-log"></div>
+                <div id="battle-actions">
+                    <div id="player-skills">
+                        </div>
+                    <button onclick="useItemInBattle()">🧪 Item</button>
+                </div>
+                <button id="flee-btn" onclick="endBattle(false)">🏃 Kabur</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
